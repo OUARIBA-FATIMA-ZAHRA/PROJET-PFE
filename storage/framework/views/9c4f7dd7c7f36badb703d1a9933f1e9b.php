@@ -1,9 +1,9 @@
-<?php $__env->startSection('title', 'Details de la reservation #' . $reservation->id); ?>
+<?php $__env->startSection('title', 'Détails de la réservation #' . $reservation->id); ?>
 
 <?php $__env->startSection('content'); ?>
     <div class="bg-white rounded-xl shadow p-6 max-w-3xl mx-auto">
         <div class="flex justify-between items-center mb-6">
-            <h1 class="text-2xl font-bold text-amber-900">Reservation #<?php echo e($reservation->id); ?></h1>
+            <h1 class="text-2xl font-bold text-amber-900">Réservation #<?php echo e($reservation->id); ?></h1>
             <a href="<?php echo e(route('admin.reservations.index')); ?>" class="text-gray-600 hover:text-gray-800">
                 ← Retour à la liste
             </a>
@@ -49,13 +49,13 @@
                     </div>
                     <?php if($reservation->user->telephone): ?>
                         <div>
-                            <p class="text-xs text-gray-500">Telephone</p>
+                            <p class="text-xs text-gray-500">Téléphone</p>
                             <p class="font-medium"><?php echo e($reservation->user->telephone); ?></p>
                         </div>
                     <?php endif; ?>
                     <?php if($reservation->user->nationalite): ?>
                         <div>
-                            <p class="text-xs text-gray-500">Nationalite</p>
+                            <p class="text-xs text-gray-500">Nationalité</p>
                             <p class="font-medium"><?php echo e($reservation->user->nationalite); ?></p>
                         </div>
                     <?php endif; ?>
@@ -70,7 +70,7 @@
                     </div>
                     <?php if($reservation->telephone_client): ?>
                         <div>
-                            <p class="text-xs text-gray-500">Telephone</p>
+                            <p class="text-xs text-gray-500">Téléphone</p>
                             <p class="font-medium"><?php echo e($reservation->telephone_client); ?></p>
                         </div>
                     <?php endif; ?>
@@ -87,7 +87,7 @@
                     <p class="font-medium"><?php echo e($reservation->chambre->nom); ?></p>
                 </div>
                 <div>
-                    <p class="text-xs text-gray-500">Capacite</p>
+                    <p class="text-xs text-gray-500">Capacité</p>
                     <p class="font-medium">
                         <?php echo e($reservation->chambre->nb_personnes_min); ?>-<?php echo e($reservation->chambre->nb_personnes_max); ?>
 
@@ -99,18 +99,18 @@
 
         
         <div class="bg-gray-50 rounded-lg p-4 mb-6">
-            <h2 class="font-semibold text-gray-700 mb-3">Details du sejour</h2>
+            <h2 class="font-semibold text-gray-700 mb-3">Détails du séjour</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
-                    <p class="text-xs text-gray-500">Arrivee</p>
+                    <p class="text-xs text-gray-500">Arrivée</p>
                     <p class="font-medium"><?php echo e($reservation->date_arrivee->format('d/m/Y')); ?></p>
                 </div>
                 <div>
-                    <p class="text-xs text-gray-500">Depart</p>
+                    <p class="text-xs text-gray-500">Départ</p>
                     <p class="font-medium"><?php echo e($reservation->date_depart->format('d/m/Y')); ?></p>
                 </div>
                 <div>
-                    <p class="text-xs text-gray-500">Duree</p>
+                    <p class="text-xs text-gray-500">Durée</p>
                     <p class="font-medium"><?php echo e($reservation->nb_nuits); ?> nuit(s)</p>
                 </div>
                 <div>
@@ -121,7 +121,7 @@
                             + <?php echo e($reservation->nb_enfants); ?> enfant(s)
                         <?php endif; ?>
                         <?php if($reservation->nb_bebes > 0): ?>
-                            + <?php echo e($reservation->nb_bebes); ?> bebe(s) gratuit
+                            + <?php echo e($reservation->nb_bebes); ?> bébé(s) gratuit
                         <?php endif; ?>
                     </p>
                 </div>
@@ -154,14 +154,14 @@
                     <?php echo method_field('PATCH'); ?>
                     <button type="submit"
                         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
-                        Confirmer la reservation
+                        Confirmer la réservation
                     </button>
                 </form>
             <?php endif; ?>
 
             <?php if(in_array($reservation->statut, ['en_attente', 'confirmee'])): ?>
                 <form action="<?php echo e(route('admin.reservations.annuler', $reservation)); ?>" method="POST"
-                    onsubmit="return confirm('Annuler cette reservation ?')">
+                    onsubmit="return confirm('Annuler cette réservation ?')">
                     <?php echo csrf_field(); ?>
                     <?php echo method_field('PATCH'); ?>
                     <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition">
@@ -172,7 +172,7 @@
 
             <?php if($reservation->statut === 'confirmee'): ?>
                 <form action="<?php echo e(route('admin.reservations.terminer', $reservation)); ?>" method="POST"
-                    onsubmit="return confirm('Marquer ce sejour comme termine ?')">
+                    onsubmit="return confirm('Marquer ce séjour comme terminé ?')">
                     <?php echo csrf_field(); ?>
                     <?php echo method_field('PATCH'); ?>
                     <button type="submit" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition">

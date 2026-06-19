@@ -90,9 +90,9 @@
     <?php echo $__env->yieldPushContent('styles'); ?>
 </head>
 <script>
-    // Systeme de tarification dynamique
+    // Système de tarification dynamique
     document.addEventListener('DOMContentLoaded', function() {
-        // Configuration des periodes tarifaires
+        // Configuration des périodes tarifaires
         const periodesTarifaires = [{
                 nom: "Basse saison",
                 dateDebut: "2026-01-01",
@@ -174,7 +174,7 @@
             };
         }
 
-        // Initialiser le formulaire de disponibilite
+        // Initialiser le formulaire de disponibilité
         const dateArrivee = document.getElementById('date_arrivee');
         const dateDepart = document.getElementById('date_depart');
         const adultes = document.getElementById('adultes');
@@ -200,11 +200,11 @@
                     let supplementHtml = '';
                     if (result.supplementAdulteTotal > 0) {
                         supplementHtml += '<p class="text-xs text-gray-500 mt-1">+ ' + result
-                            .supplementAdulteTotal + ' MAD (supplement adultes)</p>';
+                            .supplementAdulteTotal + ' MAD (supplément adultes)</p>';
                     }
                     if (result.supplementEnfantTotal > 0) {
                         supplementHtml += '<p class="text-xs text-gray-500">+ ' + result.supplementEnfantTotal +
-                            ' MAD (supplement enfants)</p>';
+                            ' MAD (supplément enfants)</p>';
                     }
 
                     prixResult.innerHTML = `
@@ -226,7 +226,7 @@
                 } else {
                     prixResult.innerHTML = `
                     <div class="bg-red-50 border border-red-200 rounded-lg p-4 mt-4">
-                        <p class="text-center text-red-600">La date de depart doit etre apres la date d'arrivee</p>
+                        <p class="text-center text-red-600">La date de départ doit être après la date d'arrivée</p>
                     </div>
                 `;
                 }
@@ -274,7 +274,7 @@
                             <a href="<?php echo e(route('chambres.index')); ?>"
                                 class="text-gray-600 hover:text-amber-500 transition font-medium">Chambres</a>
                             <a href="<?php echo e(route('disponibilite.formulaire')); ?>"
-                                class="text-gray-600 hover:text-amber-500 transition font-medium">Disponibilites</a>
+                                class="text-gray-600 hover:text-amber-500 transition font-medium">Disponibilités</a>
                         <?php endif; ?>
                     <?php else: ?>
                         <a href="<?php echo e(route('home')); ?>"
@@ -282,7 +282,7 @@
                         <a href="<?php echo e(route('chambres.index')); ?>"
                             class="text-gray-600 hover:text-amber-500 transition font-medium">Chambres</a>
                         <a href="<?php echo e(route('disponibilite.formulaire')); ?>"
-                            class="text-gray-600 hover:text-amber-500 transition font-medium">Disponibilites</a>
+                            class="text-gray-600 hover:text-amber-500 transition font-medium">Disponibilités</a>
                     <?php endif; ?>
 
                     <?php if(auth()->guard()->check()): ?>
@@ -290,10 +290,10 @@
                             <a href="<?php echo e(route('admin.dashboard')); ?>" class="text-amber-600 font-semibold">Admin</a>
                         <?php else: ?>
                             <a href="<?php echo e(route('reservations.mes-reservations')); ?>"
-                                class="text-gray-600 hover:text-amber-500 transition font-medium">Mes reservations</a>
+                                class="text-gray-600 hover:text-amber-500 transition font-medium">Mes réservations</a>
                         <?php endif; ?>
 
-                        <!-- MENU UTILISATEUR MODIFIE - UNIQUEMENT DECONNEXION -->
+                        <!-- MENU UTILISATEUR MODIFIÉ - UNIQUEMENT DÉCONNEXION -->
                         <div class="relative" x-data="{ open: false }">
                             <button @click="open = !open" @click.away="open = false"
                                 class="flex items-center gap-2 text-gray-700 hover:text-amber-500 transition">
@@ -317,12 +317,12 @@
                                         <p class="text-sm font-semibold text-gray-800"><?php echo e(auth()->user()->name); ?></p>
                                         <p class="text-xs text-gray-500"><?php echo e(auth()->user()->email); ?></p>
                                     </div>
-                                    <!-- UNIQUEMENT DECONNEXION -->
+                                    <!-- UNIQUEMENT DÉCONNEXION -->
                                     <form method="POST" action="<?php echo e(route('logout')); ?>">
                                         <?php echo csrf_field(); ?>
                                         <button type="submit"
                                             class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition">
-                                            <i class="fas fa-sign-out-alt w-5 mr-2"></i> Deconnexion
+                                            <i class="fas fa-sign-out-alt w-5 mr-2"></i> Déconnexion
                                         </button>
                                     </form>
                                 </div>
@@ -345,12 +345,12 @@
                         <a href="<?php echo e(route('home')); ?>" class="block text-gray-600 py-2">Accueil</a>
                         <a href="<?php echo e(route('chambres.index')); ?>" class="block text-gray-600 py-2">Chambres</a>
                         <a href="<?php echo e(route('disponibilite.formulaire')); ?>"
-                            class="block text-gray-600 py-2">Disponibilites</a>
+                            class="block text-gray-600 py-2">Disponibilités</a>
                     <?php endif; ?>
                 <?php else: ?>
                     <a href="<?php echo e(route('home')); ?>" class="block text-gray-600 py-2">Accueil</a>
                     <a href="<?php echo e(route('chambres.index')); ?>" class="block text-gray-600 py-2">Chambres</a>
-                    <a href="<?php echo e(route('disponibilite.formulaire')); ?>" class="block text-gray-600 py-2">Disponibilites</a>
+                    <a href="<?php echo e(route('disponibilite.formulaire')); ?>" class="block text-gray-600 py-2">Disponibilités</a>
                 <?php endif; ?>
 
                 <?php if(auth()->guard()->check()): ?>
@@ -358,11 +358,11 @@
                         <a href="<?php echo e(route('admin.dashboard')); ?>" class="block text-amber-600 py-2">Admin</a>
                     <?php else: ?>
                         <a href="<?php echo e(route('reservations.mes-reservations')); ?>" class="block text-gray-600 py-2">Mes
-                            reservations</a>
+                            réservations</a>
                     <?php endif; ?>
                     <form method="POST" action="<?php echo e(route('logout')); ?>">
                         <?php echo csrf_field(); ?>
-                        <button class="block text-red-600 py-2">Deconnexion</button>
+                        <button class="block text-red-600 py-2">Déconnexion</button>
                     </form>
                 <?php else: ?>
                     <a href="<?php echo e(route('login')); ?>" class="block text-gray-600 py-2">Connexion</a>
@@ -416,7 +416,7 @@
                     <h3 class="text-xl font-bold text-white mb-4">
                         <?php echo e(App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun')); ?></h3>
                     <p class="text-sm leading-relaxed">
-                        <?php echo e(App\Models\Parametre::get('site_description', 'Une experience marocaine authentique au coeur de la medina de Marrakech.')); ?>
+                        <?php echo e(App\Models\Parametre::get('site_description', 'Une expérience marocaine authentique au cœur de la médina de Marrakech.')); ?>
 
                     </p>
                     <div class="flex gap-4 mt-4">
@@ -440,7 +440,7 @@
                         <li><a href="<?php echo e(route('chambres.index')); ?>" class="hover:text-amber-400 transition">Nos
                                 chambres</a></li>
                         <li><a href="<?php echo e(route('disponibilite.formulaire')); ?>"
-                                class="hover:text-amber-400 transition">Verifier disponibilite</a></li>
+                                class="hover:text-amber-400 transition">Vérifier disponibilité</a></li>
                     </ul>
                 </div>
                 <div>
@@ -457,7 +457,7 @@
                 <div>
                     <h4 class="font-semibold text-white mb-3">Horaires</h4>
                     <ul class="space-y-2 text-sm">
-                        <li>Reception : 24h/24</li>
+                        <li>Réception : 24h/24</li>
                         <li>Check-in : 14h00</li>
                         <li>Check-out : 12h00</li>
                     </ul>
@@ -465,7 +465,7 @@
             </div>
             <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
                 <p>&copy; <?php echo e(date('Y')); ?> <?php echo e(App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun')); ?>. Tous
-                    droits reserves.</p>
+                    droits réservés.</p>
             </div>
         </div>
     </footer>

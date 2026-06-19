@@ -1,8 +1,8 @@
-<?php $__env->startSection('title', 'Parametres du site'); ?>
+<?php $__env->startSection('title', 'Paramètres du site'); ?>
 
 <?php $__env->startSection('content'); ?>
     <div class="bg-white rounded-xl shadow p-6">
-        <h1 class="text-2xl font-bold text-amber-900 mb-6">Parametres du site</h1>
+        <h1 class="text-2xl font-bold text-amber-900 mb-6">Paramètres du site</h1>
 
         <?php if(session('success')): ?>
             <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
@@ -31,17 +31,17 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Slogan / Sous-titre</label>
                             <input type="text" name="textes[site_slogan]"
-                                value="<?php echo e(App\Models\Parametre::get('site_slogan', 'Authenticite marocaine au coeur de la medina')); ?>"
+                                value="<?php echo e(App\Models\Parametre::get('site_slogan', 'Authenticité marocaine au cœur de la médina')); ?>"
                                 class="w-full border rounded-lg px-4 py-2">
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Description du site</label>
-                            <textarea name="textes[site_description]" rows="3" class="w-full border rounded-lg px-4 py-2"><?php echo e(App\Models\Parametre::get('site_description', 'Une experience marocaine authentique au coeur de la medina de Marrakech.')); ?></textarea>
+                            <textarea name="textes[site_description]" rows="3" class="w-full border rounded-lg px-4 py-2"><?php echo e(App\Models\Parametre::get('site_description', 'Une expérience marocaine authentique au cœur de la médina de Marrakech.')); ?></textarea>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Telephone de contact</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone de contact</label>
                             <input type="text" name="textes[contact_telephone]"
                                 value="<?php echo e(App\Models\Parametre::get('contact_telephone', '+212 566 479 830')); ?>"
                                 class="w-full border rounded-lg px-4 py-2">
@@ -62,8 +62,8 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Texte a propos</label>
-                            <textarea name="textes[about_text]" rows="5" class="w-full border rounded-lg px-4 py-2"><?php echo e(App\Models\Parametre::get('about_text', 'Niche au coeur de la medina de Marrakech, le Riad Dar Zitoun vous invite a decouvrir l authenticite de l hospitalite marocaine.')); ?></textarea>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Texte à propos</label>
+                            <textarea name="textes[about_text]" rows="5" class="w-full border rounded-lg px-4 py-2"><?php echo e(App\Models\Parametre::get('about_text', 'Niché au cœur de la médina de Marrakech, le Riad Dar Zitoun vous invite à découvrir l\'authenticité de l\'hospitalité marocaine.')); ?></textarea>
                         </div>
                     </div>
                 </div>
@@ -90,57 +90,44 @@
                             <p class="text-xs text-gray-500 mt-1">Format: JPG, PNG. Taille max: 2MB</p>
                         </div>
 
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Image a propos</label>
-                            <?php $aboutImage = App\Models\Parametre::get('about_image'); ?>
-                            <?php if($aboutImage): ?>
-                                <div class="mb-2">
-                                    <img src="<?php echo e(Storage::url($aboutImage)); ?>" class="h-32 w-full object-cover rounded">
+                        <!-- Section Social Media -->
+                        <div class="mt-8 pt-4 border-t">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Réseaux sociaux</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Facebook</label>
+                                    <input type="url" name="social_facebook"
+                                        value="<?php echo e(App\Models\Parametre::get('social_facebook', '#')); ?>"
+                                        class="w-full border rounded-lg px-4 py-2" placeholder="https://facebook.com/...">
                                 </div>
-                            <?php endif; ?>
-                            <input type="file" name="images[about_image]" accept="image/*"
-                                class="w-full border rounded-lg px-4 py-2">
-                            <p class="text-xs text-gray-500 mt-1">Format: JPG, PNG. Taille max: 2MB</p>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Instagram</label>
+                                    <input type="url" name="social_instagram"
+                                        value="<?php echo e(App\Models\Parametre::get('social_instagram', '#')); ?>"
+                                        class="w-full border rounded-lg px-4 py-2" placeholder="https://instagram.com/...">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Twitter / X</label>
+                                    <input type="url" name="social_twitter"
+                                        value="<?php echo e(App\Models\Parametre::get('social_twitter', '#')); ?>"
+                                        class="w-full border rounded-lg px-4 py-2" placeholder="https://twitter.com/...">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">LinkedIn</label>
+                                    <input type="url" name="social_linkedin"
+                                        value="<?php echo e(App\Models\Parametre::get('social_linkedin', '#')); ?>"
+                                        class="w-full border rounded-lg px-4 py-2" placeholder="https://linkedin.com/...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-end">
+                            <button type="submit" class="bg-amber-700 text-white px-6 py-2 rounded-lg hover:bg-amber-800">
+                                Enregistrer les modifications
+                            </button>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Section Social Media -->
-            <div class="mt-8 pt-4 border-t">
-                <h2 class="text-xl font-semibold text-gray-800 mb-4">Reseaux sociaux</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Facebook</label>
-                        <input type="url" name="social_facebook"
-                            value="<?php echo e(App\Models\Parametre::get('social_facebook', '#')); ?>"
-                            class="w-full border rounded-lg px-4 py-2" placeholder="https://facebook.com/...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Instagram</label>
-                        <input type="url" name="social_instagram"
-                            value="<?php echo e(App\Models\Parametre::get('social_instagram', '#')); ?>"
-                            class="w-full border rounded-lg px-4 py-2" placeholder="https://instagram.com/...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Twitter / X</label>
-                        <input type="url" name="social_twitter"
-                            value="<?php echo e(App\Models\Parametre::get('social_twitter', '#')); ?>"
-                            class="w-full border rounded-lg px-4 py-2" placeholder="https://twitter.com/...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">LinkedIn</label>
-                        <input type="url" name="social_linkedin"
-                            value="<?php echo e(App\Models\Parametre::get('social_linkedin', '#')); ?>"
-                            class="w-full border rounded-lg px-4 py-2" placeholder="https://linkedin.com/...">
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-8 flex justify-end">
-                <button type="submit" class="bg-amber-700 text-white px-6 py-2 rounded-lg hover:bg-amber-800">
-                    Enregistrer les modifications
-                </button>
             </div>
         </form>
     </div>

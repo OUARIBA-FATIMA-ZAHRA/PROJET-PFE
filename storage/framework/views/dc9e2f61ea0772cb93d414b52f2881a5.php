@@ -17,9 +17,11 @@
             <div class="bg-white rounded-xl shadow-lg p-5 border-l-4 border-green-500">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-gray-500 text-sm">Reservations confirmees</p>
+                        <p class="text-gray-500 text-sm">Réservations confirmées</p>
                         <p class="text-3xl font-bold text-gray-800">
-                            <?php echo e(\App\Models\Reservation::where('statut', 'confirmee')->count()); ?></p>
+                            <?php echo e(\App\Models\Reservation::where('statut', 'confirmee')->count()); ?>
+
+                        </p>
                     </div>
                     <i class="fas fa-check-circle text-3xl text-green-500"></i>
                 </div>
@@ -29,7 +31,9 @@
                     <div>
                         <p class="text-gray-500 text-sm">En attente</p>
                         <p class="text-3xl font-bold text-gray-800">
-                            <?php echo e(\App\Models\Reservation::where('statut', 'en_attente')->count()); ?></p>
+                            <?php echo e(\App\Models\Reservation::where('statut', 'en_attente')->count()); ?>
+
+                        </p>
                     </div>
                     <i class="fas fa-clock text-3xl text-yellow-500"></i>
                 </div>
@@ -41,7 +45,8 @@
                         <p class="text-3xl font-bold text-gray-800">
                             <?php echo e(number_format(\App\Models\Reservation::where('statut', 'confirmee')->sum('montant_total'), 0, ',', ' ')); ?>
 
-                            MAD</p>
+                            MAD
+                        </p>
                     </div>
                     <i class="fas fa-chart-line text-3xl text-purple-500"></i>
                 </div>
@@ -61,29 +66,29 @@
                     <a href="<?php echo e(route('admin.tarifs.index')); ?>"
                         class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg hover:bg-amber-100 transition">
                         <i class="fas fa-tag text-amber-600"></i>
-                        <span>Gerer les tarifs</span>
+                        <span>Gérer les tarifs</span>
                     </a>
                     <a href="<?php echo e(route('admin.saisons.index')); ?>"
                         class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg hover:bg-amber-100 transition">
                         <i class="fas fa-calendar-alt text-amber-600"></i>
-                        <span>Gerer les saisons</span>
+                        <span>Gérer les saisons</span>
                     </a>
                     <a href="<?php echo e(route('admin.reservations.index')); ?>"
                         class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg hover:bg-amber-100 transition">
                         <i class="fas fa-bookmark text-amber-600"></i>
-                        <span>Gerer les reservations</span>
+                        <span>Gérer les réservations</span>
                     </a>
                     <a href="<?php echo e(route('admin.parametres.index')); ?>"
                         class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg hover:bg-amber-100 transition">
                         <i class="fas fa-sliders-h text-amber-600"></i>
-                        <span>Parametres du site</span>
+                        <span>Paramètres du site</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Dernieres reservations -->
+            <!-- Dernières réservations -->
             <div class="bg-white rounded-xl shadow-lg p-6">
-                <h2 class="text-xl font-semibold text-gray-800 mb-4">Dernieres reservations</h2>
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Dernières réservations</h2>
                 <?php $__currentLoopData = \App\Models\Reservation::with('user', 'chambre')->latest()->limit(5)->get(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $reservation): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <div class="border-b py-3">
                         <div class="flex justify-between items-center">

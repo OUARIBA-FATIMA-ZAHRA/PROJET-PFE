@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>Reservation confirmee</title>
+    <title>Réservation confirmée</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -50,42 +50,43 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1 style="color: white; margin: 0;">Riad Dar Zitoun</h1>
+            <h1 style="color: white; margin: 0;"><?php echo e(App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun')); ?></h1>
         </div>
         <div class="content">
-            <h1>Felicitation !</h1>
+            <h1>Félicitations !</h1>
             <p>Bonjour <?php echo e($reservation->nom_client ?? $reservation->user->name); ?>,</p>
 
-            <p>Votre reservation pour la chambre <strong><?php echo e($reservation->chambre->nom); ?></strong> a ete <strong
-                    style="color: green;">CONFIRMEE</strong>.</p>
+            <p>Votre réservation pour la chambre <strong><?php echo e($reservation->chambre->nom); ?></strong> a été <strong
+                    style="color: green;">CONFIRMÉE</strong>.</p>
 
             <div class="details">
-                <h3>Details de votre sejour :</h3>
+                <h3>Détails de votre séjour :</h3>
                 <ul>
-                    <li>Arrivee : <?php echo e($reservation->date_arrivee->format('d/m/Y')); ?></li>
-                    <li>Depart : <?php echo e($reservation->date_depart->format('d/m/Y')); ?></li>
+                    <li>Arrivée : <?php echo e($reservation->date_arrivee->format('d/m/Y')); ?></li>
+                    <li>Départ : <?php echo e($reservation->date_depart->format('d/m/Y')); ?></li>
                     <li>Nombre de nuits : <?php echo e($reservation->nb_nuits); ?></li>
                     <li>Adultes : <?php echo e($reservation->nb_personnes); ?></li>
                     <?php if($reservation->nb_enfants > 0): ?>
                         <li>Enfants : <?php echo e($reservation->nb_enfants); ?></li>
                     <?php endif; ?>
                     <?php if($reservation->nb_bebes > 0): ?>
-                        <li>Bebes : <?php echo e($reservation->nb_bebes); ?> (gratuit)</li>
+                        <li>Bébés : <?php echo e($reservation->nb_bebes); ?> (gratuit)</li>
                     <?php endif; ?>
                     <li>Montant total : <?php echo e(number_format($reservation->montant_total, 0, ',', ' ')); ?> MAD</li>
                 </ul>
             </div>
 
-            <p>Le paiement se fera a votre arrivee au riad.</p>
+            <p>Le paiement se fera à votre arrivée au riad.</p>
 
-            <p>Nous avons hate de vous accueillir !</p>
+            <p>Nous avons hâte de vous accueillir !</p>
 
-            <p>Cordialement,<br>L'equipe du Riad Dar Zitoun</p>
+            <p>Cordialement,<br>L'équipe du Riad Dar Zitoun</p>
         </div>
         <div class="footer">
-            <p>Riad Dar Zitoun - Medina, Marrakech, Maroc</p>
-            <p>Tel: +212 566 479 838 | Email: riaddarzitoun@gmail.com
-            </p>
+            <p><?php echo e(App\Models\Parametre::get('site_titre', 'Riad Dar Zitoun')); ?> -
+                <?php echo e(App\Models\Parametre::get('contact_adresse', 'Medina, Marrakech, Maroc')); ?></p>
+            <p>Tel: <?php echo e(App\Models\Parametre::get('contact_telephone', '+212 566 479 830')); ?> | Email:
+                <?php echo e(App\Models\Parametre::get('contact_email', 'riaddarzitoun@gmail.com')); ?></p>
         </div>
     </div>
 </body>

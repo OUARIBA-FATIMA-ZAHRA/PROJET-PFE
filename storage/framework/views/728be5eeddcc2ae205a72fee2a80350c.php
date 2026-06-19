@@ -22,8 +22,8 @@
                             <div class="flex gap-2 p-4 overflow-x-auto">
                                 <?php $__currentLoopData = $chambre->photos; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $photo): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                     <button
-                                        onclick="document.getElementById('mainImage').src='<?php echo e(Storage::url($photo->chemin)); ?>'"
-                                        class="w-20 h-20 rounded-lg overflow-hidden hover:opacity-80 transition">
+                                        class="thumbnail-btn w-20 h-20 rounded-lg overflow-hidden hover:opacity-80 transition"
+                                        data-image="<?php echo e(Storage::url($photo->chemin)); ?>">
                                         <img src="<?php echo e(Storage::url($photo->chemin)); ?>" alt=""
                                             class="w-full h-full object-cover">
                                     </button>
@@ -43,7 +43,7 @@
                     <div class="flex items-center gap-4 mt-2">
                         <span class="flex items-center gap-1 text-gray-600">
                             <i class="fas fa-users text-amber-500"></i>
-                            Capacite: <?php echo e($chambre->nb_personnes_max); ?> personnes
+                            Capacité : <?php echo e($chambre->nb_personnes_max); ?> personnes
                         </span>
                     </div>
                     <div class="mt-6">
@@ -56,7 +56,7 @@
             <!-- Right Column - Booking Form -->
             <div class="lg:col-span-1">
                 <div class="bg-white rounded-xl shadow-lg p-6 sticky top-24">
-                    <h2 class="text-xl font-bold text-gray-800 mb-4">Demander une reservation</h2>
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Demander une réservation</h2>
 
                     <!-- Affichage des erreurs -->
                     <?php if($errors->any()): ?>
@@ -70,17 +70,17 @@
                     <?php endif; ?>
 
                     <div class="bg-amber-50 rounded-lg p-4 mb-4">
-                        <p class="text-sm text-gray-600" id="periode_label">Tarif pour cette periode</p>
+                        <p class="text-sm text-gray-600" id="periode_label">Tarif pour cette période</p>
                         <p class="text-3xl font-bold text-amber-600" id="prixBaseParNuit">
                             <?php echo e(number_format($tarifActuel->prix_nuit ?? 800, 0, ',', ' ')); ?> MAD
                         </p>
                         <p class="text-sm text-gray-500">par nuit</p>
                         <p class="text-sm text-gray-500 mt-1" id="supplementAdulteInfo">
-                            + <?php echo e(number_format($tarifActuel->prix_personne ?? 150, 0)); ?> MAD par adulte supplementaire par
+                            + <?php echo e(number_format($tarifActuel->prix_personne ?? 150, 0)); ?> MAD par adulte supplémentaire par
                             nuit
                         </p>
-                        <p class="text-sm text-green-600">Bebes (0-2 ans) gratuits</p>
-                        <p class="text-xs text-blue-600 mt-2">Paiement a l'arrivee</p>
+                        <p class="text-sm text-green-600">Bébés (0-2 ans) gratuits</p>
+                        <p class="text-xs text-blue-600 mt-2">Paiement à l'arrivée</p>
                     </div>
 
                     <!-- Formulaire POST -->
@@ -90,7 +90,7 @@
                         <input type="hidden" name="prix_total" id="prix_total_hidden" value="<?php echo e($prixTotal); ?>">
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Date d'arrivee</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Date d'arrivée</label>
                             <input type="date" name="date_arrivee" id="date_arrivee"
                                 value="<?php echo e(old('date_arrivee', $dateArrivee)); ?>" min="<?php echo e(today()->format('Y-m-d')); ?>"
                                 class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -98,17 +98,17 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Date de depart</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Date de départ</label>
                             <input type="date" name="date_depart" id="date_depart"
                                 value="<?php echo e(old('date_depart', $dateDepart)); ?>"
                                 class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
                                 required>
                         </div>
 
-                        <!-- Calendrier des disponibilites -->
+                        <!-- Calendrier des disponibilités -->
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Calendrier des
-                                disponibilites</label>
+                                disponibilités</label>
                             <div class="bg-white rounded-lg shadow p-4 mb-2">
                                 <div class="flex justify-between items-center mb-4">
                                     <button type="button" id="prevMonth" class="text-amber-600 hover:text-amber-700">
@@ -158,7 +158,7 @@
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">
-                                Bebes (0-2 ans) - Gratuit
+                                Bébés (0-2 ans) - Gratuit
                             </label>
                             <input type="number" name="nb_bebes" id="nb_bebes"
                                 value="<?php echo e(old('nb_bebes', $nbBebes)); ?>" min="0" max="3"
@@ -167,7 +167,7 @@
 
                         <div class="bg-amber-50 rounded-lg p-3">
                             <div class="flex justify-between items-center">
-                                <span class="font-semibold">Total estime :</span>
+                                <span class="font-semibold">Total estimé :</span>
                                 <span class="text-2xl font-bold text-amber-600" id="prix_total_affichage">
                                     <?php echo e(number_format($prixTotal, 0, ',', ' ')); ?> MAD
                                 </span>
@@ -177,9 +177,9 @@
                             <div id="details_prix" class="text-xs text-gray-500 mt-1"></div>
                         </div>
 
-                        <!-- Coordonnees du client -->
+                        <!-- Coordonnées du client -->
                         <div class="border-t border-gray-200 pt-4 mt-2">
-                            <h3 class="font-semibold text-gray-700 mb-3">Vos coordonnees</h3>
+                            <h3 class="font-semibold text-gray-700 mb-3">Vos coordonnées</h3>
 
                             <div class="space-y-3">
                                 <div>
@@ -187,7 +187,7 @@
                                             class="text-red-500">*</span></label>
                                     <input type="text" name="nom_client" value="<?php echo e(old('nom_client')); ?>" required
                                         class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
-                                        placeholder="Votre nom et prenom">
+                                        placeholder="Votre nom et prénom">
                                 </div>
 
                                 <div>
@@ -199,7 +199,7 @@
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-1">Telephone</label>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
                                     <input type="tel" name="telephone_client" value="<?php echo e(old('telephone_client')); ?>"
                                         class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
                                         placeholder="+212 6XX XXX XXX">
@@ -210,13 +210,13 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Notes (optionnel)</label>
                             <textarea name="notes" rows="2" class="w-full border rounded-lg px-4 py-2"
-                                placeholder="Precisions sur les enfants, heure d'arrivee..."><?php echo e(old('notes')); ?></textarea>
+                                placeholder="Précisions sur les enfants, heure d'arrivée..."><?php echo e(old('notes')); ?></textarea>
                         </div>
 
                         <button type="submit" id="submitBtn"
                             class="btn-primary w-full py-3 text-white font-semibold flex items-center justify-center gap-2">
                             <i class="fas fa-calendar-check"></i>
-                            Demander la reservation
+                            Demander la réservation
                         </button>
                     </form>
 
@@ -224,10 +224,10 @@
                         <h3 class="font-semibold text-gray-700 mb-2">Informations importantes</h3>
                         <ul class="text-sm text-gray-600 space-y-2">
                             <li><i class="fas fa-clock text-green-500 w-5"></i> Confirmation sous 24h</li>
-                            <li><i class="fas fa-credit-card text-green-500 w-5"></i> Paiement a l'arrivee</li>
+                            <li><i class="fas fa-credit-card text-green-500 w-5"></i> Paiement à l'arrivée</li>
                             <li><i class="fas fa-ban text-green-500 w-5"></i> Annulation gratuite (48h avant)</li>
-                            <li><i class="fas fa-baby text-green-500 w-5"></i> Bebes gratuits</li>
-                            <li><i class="fas fa-child text-green-500 w-5"></i> Supplement enfants 100 MAD/nuit</li>
+                            <li><i class="fas fa-baby text-green-500 w-5"></i> Bébés gratuits</li>
+                            <li><i class="fas fa-child text-green-500 w-5"></i> Supplément enfants 100 MAD/nuit</li>
                         </ul>
                     </div>
                 </div>
@@ -267,7 +267,7 @@
                 const month = date.getMonth() + 1;
                 const day = date.getDate();
 
-                // Vacances de Noel (1-31 Decembre)
+                // Vacances de Noël (1-31 Décembre)
                 if (month === 12) {
                     return 'Vacances de Noël';
                 }
@@ -279,7 +279,7 @@
                 else if (month >= 3 && month <= 5) {
                     return 'Printemps';
                 }
-                // Hiver (Janvier - Fevrier) Mois 1, 2
+                // Hiver (Janvier - Février) Mois 1, 2
                 else if (month >= 1 && month <= 2) {
                     return 'Hiver';
                 }
@@ -321,7 +321,7 @@
 
                 if (prixBaseParNuitSpan) prixBaseParNuitSpan.textContent = formaterPrix(tarif.prix_nuit);
                 if (supplementAdulteInfo) supplementAdulteInfo.innerHTML = '+ ' + formaterPrix(tarif.prix_personne) +
-                    ' par adulte supplementaire par nuit';
+                    ' par adulte supplémentaire par nuit';
                 if (periodeLabel) periodeLabel.textContent = 'Tarif ' + saisonNom;
                 if (nbNuitsSpan) nbNuitsSpan.textContent = nbNuits;
 
@@ -341,7 +341,7 @@
                 let details = [adultes + ' adulte(s)'];
                 if (adultesSupp > 0) details.push(adultesSupp + ' supp. ' + formaterPrix(tarif.prix_personne) + '/nuit');
                 if (enfants > 0) details.push(enfants + ' enfant(s) x ' + formaterPrix(tarif.prix_enfant) + '/nuit');
-                if (bebes > 0) details.push(bebes + ' bebe(s) gratuit');
+                if (bebes > 0) details.push(bebes + ' bébé(s) gratuit');
                 if (detailsPrix) detailsPrix.textContent = details.join(' | ');
             }
 
@@ -359,8 +359,8 @@
 
             // Generer le calendrier
             function genererCalendrier() {
-                const moisNoms = ['Janvier', 'Fevrier', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Aout', 'Septembre',
-                    'Octobre', 'Novembre', 'Decembre'
+                const moisNoms = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre',
+                    'Octobre', 'Novembre', 'Décembre'
                 ];
 
                 const monthDisplay = document.getElementById('currentMonth');
@@ -425,7 +425,7 @@
                 genererCalendrier();
             }
 
-            // Ecouteurs d'evenements
+            // Ecouteurs d'événements
             if (dateArriveeInput) dateArriveeInput.addEventListener('change', updateDateMin);
             if (dateDepartInput) dateDepartInput.addEventListener('change', recalculerPrix);
             if (nbAdultesEl) nbAdultesEl.addEventListener('input', recalculerPrix);
@@ -442,6 +442,16 @@
             const nextBtn = document.getElementById('nextMonth');
             if (prevBtn) prevBtn.addEventListener('click', moisPrecedent);
             if (nextBtn) nextBtn.addEventListener('click', moisSuivant);
+
+            // Gestion des miniatures pour changer l'image principale
+            document.querySelectorAll('.thumbnail-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const newSrc = this.getAttribute('data-image');
+                    if (newSrc) {
+                        document.getElementById('mainImage').src = newSrc;
+                    }
+                });
+            });
         </script>
     <?php $__env->stopPush(); ?>
 <?php $__env->stopSection(); ?>

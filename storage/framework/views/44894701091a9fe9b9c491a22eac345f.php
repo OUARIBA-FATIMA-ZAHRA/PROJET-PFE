@@ -42,12 +42,12 @@
                 <a href="<?php echo e(route('admin.reservations.index')); ?>"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition hover:bg-amber-800">
                     <span class="text-lg">RE</span>
-                    <span x-show="sidebarOpen" class="text-sm">Reservations</span>
+                    <span x-show="sidebarOpen" class="text-sm">Réservations</span>
                 </a>
                 <a href="<?php echo e(route('admin.parametres.index')); ?>"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition hover:bg-amber-800">
                     <span class="text-lg">PA</span>
-                    <span x-show="sidebarOpen" class="text-sm">Parametres</span>
+                    <span x-show="sidebarOpen" class="text-sm">Paramètres</span>
                 </a>
             </nav>
             <div class="px-2 pb-4">
@@ -72,7 +72,7 @@
                     <span class="text-sm text-gray-600"><?php echo e(auth()->user()->name); ?></span>
                     <form method="POST" action="<?php echo e(route('logout')); ?>">
                         <?php echo csrf_field(); ?>
-                        <button class="text-red-500 text-sm hover:text-red-700">Deconnexion</button>
+                        <button class="text-red-500 text-sm hover:text-red-700">Déconnexion</button>
                     </form>
                 </div>
             </header>
@@ -104,4 +104,5 @@
     </div>
 </body>
 
-</html><?php /**PATH C:\Users\STORE ONE\Downloads\riad\riad\resources\views/layouts/admin.blade.php ENDPATH**/ ?>
+</html>
+<?php /**PATH C:\Users\STORE ONE\Downloads\riad\riad\resources\views/layouts/admin.blade.php ENDPATH**/ ?>
